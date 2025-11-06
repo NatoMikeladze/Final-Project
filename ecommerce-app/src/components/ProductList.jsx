@@ -37,6 +37,12 @@ export default function ProductList() {
     const isClothing = p.category === "men's clothing" || p.category === "women's clothing";
     if (!isClothing) return false;
     
+    // გამოვრიცხოთ ჩანთები სათაურის მიხედვით
+    const isBag = p.title.toLowerCase().includes('bag') || 
+                 p.title.toLowerCase().includes('backpack') ||
+                 p.description.toLowerCase().includes('bag');
+    if (isBag) return false;
+    
     return query
       ? p.title.toLowerCase().includes(query.toLowerCase()) ||
         p.description.toLowerCase().includes(query.toLowerCase())
@@ -58,24 +64,48 @@ export default function ProductList() {
     );
 
   return (
-    <>
-      <Typography variant="h5" gutterBottom>
+    <Box sx={{ maxWidth: 1200, mx: "auto", px: { xs: 2, sm: 3 } }}>
+      <Typography 
+        variant="h5" 
+        gutterBottom 
+        sx={{ 
+          textAlign: "center",
+          mb: 4,
+          fontWeight: "medium",
+          borderBottom: "2px solid #eee",
+          pb: 2
+        }}
+      >
         {query ? `Clothing results for "${query}"` : "All Clothing"}
       </Typography>
 
-      <Grid container spacing={3}>
+      <Grid 
+        container 
+        spacing={{ xs: 2, sm: 3 }} 
+        columns={{ xs: 1, sm: 8, md: 12, lg: 12 }}
+        sx={{ mb: 4 }}
+      >
         {filtered.map((product) => (
-          <Grid item xs={12} sm={6} md={4} lg={3} key={product.id}>
+          <Grid item xs={1} sm={4} md={4} lg={3} key={product.id}>
             <ProductCard product={product} />
           </Grid>
         ))}
       </Grid>
 
       {!loading && filtered.length === 0 && (
-        <Typography color="text.secondary" align="center" mt={4}>
+        <Typography 
+          color="text.secondary" 
+          align="center" 
+          sx={{
+            mt: 4,
+            p: 3,
+            bgcolor: "grey.50",
+            borderRadius: 1
+          }}
+        >
           No products found.
         </Typography>
       )}
-    </>
+    </Box>
   );
 }

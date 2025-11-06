@@ -64,8 +64,24 @@ export default function Navbar() {
   };
 
   return (
-    <AppBar position="sticky" sx={{ backgroundColor: "#224F34" }}>
-      <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
+    <AppBar 
+      position="fixed" 
+      sx={{ 
+        backgroundColor: "#224F34",
+        width: "100%",
+        left: 0,
+        right: 0,
+        zIndex: (theme) => theme.zIndex.drawer + 1
+      }}>
+      <Toolbar 
+        sx={{ 
+          display: "flex", 
+          justifyContent: "space-between",
+          width: "100%",
+          maxWidth: "100vw",
+          px: { xs: 2, sm: 3, md: 4 }
+        }}
+      >
         <Typography variant="h6" noWrap component="div">
           MY SHOP
         </Typography>

@@ -1,5 +1,6 @@
 import React from "react";
 import Navbar from "./components/Navbar";
+import HeroSection from "./components/HeroSection";
 import ProductList from "./components/ProductList";
 import Footer from "./components/Footer";
 import { Container, Box } from "@mui/material";
@@ -8,6 +9,7 @@ export default function App() {
   return (
     <Box display="flex" flexDirection="column" minHeight="100vh">
       <Navbar />
+      <HeroSection />
       <Box
         component="main"
         sx={{
@@ -15,6 +17,7 @@ export default function App() {
           overflowY: "auto",
           px: 3,
           py: 4,
+          marginTop: 8,
         }}
       > 
         <ProductList />
