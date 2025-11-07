@@ -3,6 +3,7 @@ import Navbar from "./components/Navbar";
 import HeroSection from "./components/HeroSection";
 import BestSelling from "./components/BestSelling";
 import ExclusiveOffer from "./components/ExclusiveOffer";
+import FeedbackCorner from "./components/FeedbackCorner";
 import ProductList from "./components/ProductList";
 import Footer from "./components/Footer";
 import { Container, Box } from "@mui/material";
@@ -14,6 +15,7 @@ export default function App() {
       <HeroSection />
       <BestSelling />
       <ExclusiveOffer />
+      <FeedbackCorner />
       <Box
         component="main"
         sx={{
