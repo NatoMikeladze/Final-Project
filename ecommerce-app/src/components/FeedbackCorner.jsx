@@ -207,19 +207,19 @@ const FeedbackCorner = () => {
   const testimonials = [
     {
       id: 1,
-      name: 'NAME OF THE PERSON',
+      name: 'Nato',
       feedback: 'I Absolutely Love The Quality And Style Of The Clothing I Purchased. Customer Service Was Outstanding, And I Received My Order Quickly. Highly Recommended',
       website: 'Fubu Website',
     },
     {
       id: 2,
-      name: 'NAME OF THE PERSON',
+      name: 'Nina',
       feedback: 'I Absolutely Love The Quality And Style Of The Clothing I Purchased. Customer Service Was Outstanding, And I Received My Order Quickly. Highly Recommended',
       website: 'Fubu Website',
     },
     {
       id: 3,
-      name: 'NAME OF THE PERSON',
+      name: 'Keta',
       feedback: 'I Absolutely Love The Quality And Style Of The Clothing I Purchased. Customer Service Was Outstanding, And I Received My Order Quickly. Highly Recommended',
       website: 'Fubu Website',
     },

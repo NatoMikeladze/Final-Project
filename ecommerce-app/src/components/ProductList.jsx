@@ -5,6 +5,7 @@ import { Grid, Typography, CircularProgress, Box } from "@mui/material";
 
 const API = "https://fakestoreapi.com/products";
 
+
 export default function ProductList() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -12,6 +13,19 @@ export default function ProductList() {
   const [query, setQuery] = useState(
     new URLSearchParams(window.location.search).get("q") || ""
   );
+
+  const [favorites, setFavorites] = useState(
+  JSON.parse(localStorage.getItem("favorites")) || []
+);
+
+const toggleFavorite = (id) => {
+  const updated =
+    favorites.includes(id)
+      ? favorites.filter((f) => f !== id)
+      : [...favorites, id];
+  setFavorites(updated);
+  localStorage.setItem("favorites", JSON.stringify(updated));
+};
 
   useEffect(() => {
     let cancel = false;
@@ -79,15 +93,19 @@ export default function ProductList() {
         {query ? `Clothing results for "${query}"` : "All Clothing"}
       </Typography>
 
-      <Grid 
+      <Grid
         container 
         spacing={{ xs: 2, sm: 3 }} 
         columns={{ xs: 1, sm: 8, md: 12, lg: 12 }}
         sx={{ mb: 4 }}
       >
         {filtered.map((product) => (
-          <Grid item xs={1} sm={4} md={4} lg={3} key={product.id}>
-            <ProductCard product={product} />
+          <Grid key={product.id} xs={12} sm={6} md={4} lg={3}>
+            
+            <ProductCard product={product}
+             onToggleFavorite={toggleFavorite}
+             favorites={favorites}  
+            />
           </Grid>
         ))}
       </Grid>

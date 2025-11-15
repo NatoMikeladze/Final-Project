@@ -66,26 +66,37 @@ export default function HeroSection() {
         </Button>
       </Box>
 
-      {/* მარჯვენა ფოტო */}
-      <Box
-        sx={{
-          flex: "1 1 400px",
-          display: "flex",
-          justifyContent: "center",
-          mt: { xs: 5, md: 0 },
-        }}
+    {/* მარჯვენა ფოტო */}
+   <Box
+    sx={{
+    flex: "1 1 400px",
+    display: "flex",
+    justifyContent: "center",
+    mt: { xs: 5, md: 0 },
+    }}
+    >
+     {/* wrapper ჩარჩო */}
+     <Box
+     sx={{
+      width: { xs: 250, sm: 300, md: 380, lg: 420 },
+      height: { xs: 320, sm: 380, md: 460, lg: 520 },
+      borderRadius: "90px 30px",
+      overflow: "hidden", // აქ ხდება ჯადოსნობა
+      boxShadow: "0px 10px 30px rgba(0,0,0,0.2)",
+      }}
       >
-        <Box
-          component="img"
-          src={heroImage}
-          alt="Fashion model"
-          sx={{
-            width: { xs: "250px", sm: "300px", md: "380px", lg: "420px" },
-            borderRadius: "90px 30px",
-            boxShadow: "0px 10px 30px rgba(0,0,0,0.2)",
-          }}
-        />
+      <Box
+      component="img"
+      src={heroImage}
+      alt="Fashion model"
+      sx={{
+        width: "100%",
+        height: "100%",
+        objectFit: "cover", // სურათი მთლიანად ავსებს ჩარჩოს
+      }}
+      />
       </Box>
     </Box>
-  );
+  </Box>
+);
 }
