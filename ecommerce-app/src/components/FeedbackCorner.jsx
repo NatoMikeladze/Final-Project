@@ -31,7 +31,7 @@ const FeedbackCard = ({ name, feedback, website }) => (
         {name}
       </Typography>
 
-      {/* გამოხმაურების ტექსტი */}
+      {/* გამოხმაურების ტექსტი */} 
       <Typography variant="body2" color="text.secondary">
         {feedback}
       </Typography>
@@ -44,6 +44,7 @@ const FeedbackCard = ({ name, feedback, website }) => (
   </Card>
 );
 
+// for git changes
 // ძირითადი კომპონენტი
 const FeedbackCorner = () => {
   // მონაცემები
