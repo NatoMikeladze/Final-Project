@@ -6,15 +6,13 @@ import FormatQuoteIcon from '@mui/icons-material/FormatQuote';
 // ცალკეული გამოხმაურების ბარათის კომპონენტი
 const FeedbackCard = ({ name, feedback, website }) => (
   <Card 
-    // sx prop საშუალებას გაძლევთ დაამატოთ მორგებული სტილები,
-    // Material UI-ის სისტემის ხელსაწყოების გამოყენებით (მაგ., padding-ის, ფერის, საზღვრის და ა.შ.)
     sx={{ 
       minHeight: 200, // მინიმალური სიმაღლე თანაბარი ბარათებისთვის
       backgroundColor: 'rgba(144, 238, 144, 0.3)', // ღია მწვანე ფონი, როგორც სურათზე
-      border: '1px solid #90EE90', // საზღვარი
-      borderRadius: 1, // მცირე მომრგვალებული კუთხეები
-      boxShadow: 'none', // ჩრდილის მოშორება
-      p: 1, // შიდა დაშორება
+      border: '1px solid #90EE90', 
+      borderRadius: 1, 
+      boxShadow: 'none', 
+      p: 1, 
     }}
   >
     <CardContent>
@@ -75,7 +73,7 @@ const FeedbackCorner = () => {
       sx={{ 
         p: 4, // გარე დაშორება
         textAlign: 'center', // ცენტრალური განლაგება სათაურისთვის
-        maxWidth: 1200, // მაქსიმალური სიგანე
+        maxWidth: 1300, // მაქსიმალური სიგანე
         mx: 'auto' // ცენტრში განლაგება
       }}
     >
@@ -90,14 +88,30 @@ const FeedbackCorner = () => {
       </Typography>
 
       {/* გამოხმაურებების განლაგება Grid-ის გამოყენებით */}
-      <Grid container spacing={3} justifyContent="center">
-        {testimonials.map((t) => (
-          <Grid item xs={12} sm={6} md={4} key={t.id}>
-            {/* xs={12} - პატარა ეკრანზე სრული სიგანე, sm={6} - საშუალოზე 2 სვეტი, md={4} - დიდზე 3 სვეტი */}
-            <FeedbackCard {...t} />
-          </Grid>
-        ))}
-      </Grid>
+     <Box
+  sx={{
+    display: "flex",
+    flexDirection: "row",
+    gap: 2,
+    overflowX: { xs: "auto", md: "visible" },   // მცირე ეკრანზე ჰორიზონტალურად გადასქროლება
+  
+    paddingBottom: 2,
+  }}
+>
+  {testimonials.map((t, index) => (
+    <Box key={t.id} sx={{ 
+      // პატარა ეკრანზე: მხოლოდ პირველი ბარათი გამოჩნდეს და 100% სიგანე ქონდეს
+        display: {
+          xs: index === 0 ? "block" : "none", // xs-ზე ვნახულობთ index-ს
+          sm: index < 2 ? "block" : "none",// sm-დან ზემოთ ყველა ბარათი ჩანდეს
+          md: "block", 
+        },
+        minWidth: { xs: "100%", sm: 250 },
+       }}>
+      <FeedbackCard {...t} />
+    </Box>
+  ))}
+</Box>
       
       {/* ნავიგაციის ღილაკები, როგორც დიზაინზეა ნაჩვენები */}
       <Box sx={{ mt: 4, display: 'flex', justifyContent: 'center', gap: 2 }}>
